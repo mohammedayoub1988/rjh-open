@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>فتح تطبيق الراجحي أعمال</title>
+  <style>
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#0f172a;color:#f8fafc;text-align:center;padding:24px}
+    .card{max-width:360px;background:#1e293b;border-radius:16px;padding:28px 20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    a.btn{display:inline-block;margin-top:16px;padding:14px 24px;background:#2563eb;color:#fff;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px}
+    p{color:#cbd5e1;font-size:14px;line-height:1.6}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>جاري فتح تطبيق الراجحي أعمال...</h2>
+    <p id="msg">سيتم تحويلك تلقائياً الآن، أو اضغط الزر أدناه:</p>
+    <a id="openBtn" class="btn" href="#">فتح التطبيق الآن</a>
+  </div>
+  <script>
+    (function () {
+      var hash = (window.location.hash || "").replace(/^#/, "").trim();
+      var target = "";
+      if (/^[0-9a-fA-F-]{10,80}$/.test(hash)) {
+        target = "alrajhibusinessmobile://auth/" + hash;
+      } else if (/^alrajhibusinessmobile:\/\/auth\/[0-9a-fA-F-]{10,80}$/.test(hash)) {
+        target = hash;
+      }
+      var btn = document.getElementById("openBtn");
+      if (target) {
+        btn.href = target;
+        window.location.replace(target);
+      } else {
+        document.getElementById("msg").textContent = "رابط غير مكتمل.";
+        btn.style.display = "none";
+      }
+    })();
+  </script>
+</body>
+</html>
